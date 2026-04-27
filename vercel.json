@@ -1,0 +1,16 @@
+{
+  "buildCommand": "",
+  "outputDirectory": "./",
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/cxo-collective-hero-explainer.mp4",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ]
+}

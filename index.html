@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The CxO Collective | The Business Club for Elite Fractional Executives</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* ══════════════════════════════════════════════════
+           DESIGN SYSTEM — Swiss/System Minimalism
+           Inter + JetBrains Mono · #d4b870 gold accent
+           Flat UI · 0 shadows · 0 gradients · sharp corners
+           Dark/Light theme via data-theme on <html>
+           ══════════════════════════════════════════════════ */
+
+        :root {
+            --accent: #d4b870;
+            --accent-hover: #b8985a;
+            --bg: #000000;
+            --bg-secondary: #0a0a0a;
+            --text: #ffffff;
+            --text-secondary: #a1a1a1;
+            --border: rgba(255, 255, 255, 0.1);
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --font-heading: 'Inter', sans-serif;
+            --transition: 0.3s ease;
+        }
+
+        [data-theme="light"] {
+            --bg: #ffffff;
+            --bg-secondary: #f7f7f7;
+            --text: #000000;
+            --text-secondary: #444444;
+            --border: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        /* ── UTILITY ── */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.04em;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .section-title .accent {
+            color: var(--accent);
+        }
+
+        .section-title .italic {
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 720px;
+            line-height: 1.8;
+        }
+
+        .section-subtitle-full {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 100%;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        .section-subtitle-full-spacing {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 100%;
+            line-height: 1.8;
+            margin-bottom: 48px;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            transition: background var(--transition);
+        }
+
+        [data-theme="light"] nav {
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 16px 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        .logo .logo-mark {
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-family: var(--font-mono);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-cta {
+            background: var(--accent) !important;
+            color: var(--bg) !important;
+            padding: 10px 22px;
+            border-radius: 2px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-hover) !important;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text);
+            cursor: pointer;
+            padding: 6px 10px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            border-radius: 2px;
+            transition: border-color 0.2s;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+        }
+
+        /* ── BUTTONS ── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 2px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ── HERO (50/50 split) — always dark ── */
+        .hero {
+            /* Pin all theme tokens to dark values so hero is always black
+               regardless of the light/dark toggle applied to the rest of the page */
+            --bg: #000000;
+            --bg-secondary: #0a0a0a;
+            --text: #ffffff;
+            --text-secondary: #a1a1a1;
+            --border: rgba(255, 255, 255, 0.1);
+            background: var(--bg);
+            padding: 140px 0 100px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 70% 20%, rgba(212, 184, 112, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            padding: 8px 16px;
+            border: 1px solid var(--accent);
+            margin-bottom: 28px;
+        }
+
+        .hero-eyebrow .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4.2vw, 3.2rem);
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 .accent {
+            color: var(--accent);
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        .hero-divider {
+            width: 80px;
+            height: 1px;
+            background: var(--accent);
+            margin: 0 0 24px;
+        }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            max-width: 100%;
+            margin: 0 0 36px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+
+        .hero-media {
+            position: relative;
+            width: 100%;
+        }
+
+        .hero-video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            cursor: pointer;
+        }
+
+        .hero-video-wrapper:hover {
+            border-color: var(--accent);
+        }
+
+        .hero-video-wrapper video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .hero-video-wrapper video.playing {
+            display: block;
+        }
+
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            background: var(--bg-secondary);
+        }
+
+        .play-overlay.hidden {
+            display: none;
+        }
+
+        .play-button {
+            width: 72px;
+            height: 72px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .hero-video-wrapper:hover .play-button {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .play-overlay-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+        }
+
+        /* ── ADVANTAGE / TWO COLUMNS ── */
+        .advantage {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .advantage-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .advantage-header .section-label,
+        .advantage-header .section-subtitle {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--border);
+        }
+
+        .compare-card {
+            background: var(--bg);
+            padding: 48px 40px;
+            border-left: 2px solid var(--text-secondary);
+            position: relative;
+        }
+
+        .compare-card.solution {
+            border-left-color: var(--accent);
+        }
+
+        .compare-card-head {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .compare-card-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .compare-card.solution .compare-card-icon {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .compare-eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .compare-card.solution .compare-eyebrow {
+            color: var(--accent);
+        }
+
+        .compare-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text);
+        }
+
+        .compare-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .compare-list li {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .compare-list .marker {
+            flex-shrink: 0;
+            margin-top: 2px;
+            color: var(--text-secondary);
+        }
+
+        .compare-card.solution .compare-list .marker {
+            color: var(--accent);
+        }
+
+        .compare-list strong {
+            display: block;
+            color: var(--text);
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-size: 0.98rem;
+            letter-spacing: -0.01em;
+        }
+
+        .compare-list span {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ── AMENITIES ── */
+        .amenities {
+            background: var(--bg);
+        }
+
+        .amenities-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .amenities-header .section-label,
+        .amenities-header .section-subtitle {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+        }
+
+        .amenity {
+            background: var(--bg);
+            padding: 36px 32px;
+            transition: background 0.2s;
+            border-top: 2px solid transparent;
+        }
+
+        .amenity:hover {
+            background: var(--bg-secondary);
+            border-top-color: var(--accent);
+        }
+
+        .amenity-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            color: var(--accent);
+            margin-bottom: 24px;
+            transition: border-color 0.2s;
+        }
+
+        .amenity:hover .amenity-icon {
+            border-color: var(--accent);
+        }
+
+        .amenity h3 {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .amenity p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .amenities-quote {
+            text-align: center;
+            margin-top: 64px;
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 640px;
+            padding-top: 48px;
+            border-top: 1px solid var(--border);
+        }
+
+        .amenities-quote .quote-mark {
+            font-family: var(--font-heading);
+            font-size: 5rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 0.8;
+            display: block;
+            margin-bottom: 16px;
+            letter-spacing: -0.04em;
+        }
+
+        .amenities-quote blockquote {
+            font-family: var(--font-heading);
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            font-weight: 700;
+            font-style: italic;
+            color: var(--text);
+            line-height: 1.5;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+        }
+
+        .amenities-quote figcaption {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .amenities-quote .quote-dash {
+            color: var(--accent);
+            font-size: 1rem;
+        }
+
+        .amenities-quote .quote-author {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .amenities-quote .quote-role {
+            color: var(--text-secondary);
+        }
+
+        /* ── APPLY / CTA ── */
+        .apply {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+        }
+
+        .apply-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            background: var(--bg);
+            padding: 64px 48px;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .apply-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .apply-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            padding: 6px 14px;
+            border: 1px solid var(--accent);
+            margin-bottom: 24px;
+        }
+
+        .apply-eyebrow .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        .apply h2 {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.2;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+
+        .apply h2 .accent {
+            color: var(--accent);
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        .apply-sub {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .apply-sub strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .apply-form {
+            max-width: 480px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-field label {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .form-field label .optional {
+            color: var(--text-secondary);
+            opacity: 0.7;
+            text-transform: none;
+            letter-spacing: 0;
+            font-size: 0.7rem;
+            margin-left: 6px;
+        }
+
+        .form-field input,
+        .form-field select {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 14px 16px;
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-field input::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.6;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-field select {
+            appearance: none;
+            background-image: linear-gradient(45deg, transparent 50%, var(--text-secondary) 50%), linear-gradient(135deg, var(--text-secondary) 50%, transparent 50%);
+            background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+            background-size: 6px 6px, 6px 6px;
+            background-repeat: no-repeat;
+            padding-right: 36px;
+        }
+
+        .form-submit {
+            width: 100%;
+            justify-content: center;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        .form-note {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.7;
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 48px 24px;
+            border: 1px solid var(--accent);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .form-success-icon {
+            width: 56px;
+            height: 56px;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .form-success-title {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .form-success-sub {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            letter-spacing: 0.02em;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--bg);
+            padding: 32px 0;
+            border-top: 1px solid var(--border);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .footer-logo .logo-mark {
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* ── MOBILE ── */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text);
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                padding: 130px 0 80px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .section {
+                padding: 64px 0;
+            }
+
+            .compare-grid,
+            .amenities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .apply-inner {
+                padding: 40px 24px;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: var(--bg);
+                padding: 20px 24px;
+                gap: 16px;
+                border-bottom: 1px solid var(--border);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════ NAV ═══════════ -->
+    <nav>
+        <div class="nav-inner">
+            <div class="logo">
+                <span class="logo-mark"><i data-lucide="hexagon" class="w-5 h-5"
+                        style="width:20px;height:20px;"></i></span>
+                <span>The CxO Collective</span>
+            </div>
+            <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#the-solution">The Advantage</a></li>
+                <li><a href="#amenities">Club Amenities</a></li>
+                <li><a href="#apply">Membership</a></li>
+                <li><a href="#apply" class="nav-cta">Request Invitation</a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">Dark</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ═══════════ HERO (50/50 split) ═══════════ -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <!-- LEFT: Text block -->
+                <div class="hero-text">
+                    <div class="hero-eyebrow">
+                        <span class="dot"></span>
+                        <span>The Private Business Club for Fractional CxOs</span>
+                    </div>
+
+                    <h1>
+                        Fractional CxOs should Partner.<br>
+                        <span class="accent">Instead of competing.</span>
+                    </h1>
+
+                    <div class="hero-divider"></div>
+
+                    <p class="hero-sub">
+                        You are a Fractional CxO (CTO, CPO, CMO, CFO…). Multiply your client impact through the power of
+                        a syndicate. Join a curated club of elite peers to accelerate your lead generation, drive
+                        exceptional win rates, and close higher-ticket deals.
+                    </p>
+
+                    <div class="hero-ctas">
+                        <a href="#apply" class="btn btn-primary">
+                            Request an Invitation <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                        </a>
+                        <a href="#amenities" class="btn btn-outline">Club Amenities</a>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Video player -->
+                <div class="hero-media">
+                    <div id="video-wrapper" class="hero-video-wrapper" onclick="playVideo()">
+                        <video id="hero-video" controls>
+                            <source src="cxo-collective-hero-explainer.mp4" type="video/mp4">
+                        </video>
+                        <div id="play-overlay" class="play-overlay">
+                            <div class="play-button">
+                                <i data-lucide="play" style="width:24px;height:24px;margin-left:3px;"></i>
+                            </div>
+                            <span class="play-overlay-label">Watch the 2-minute overview</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ THE ADVANTAGE ═══════════ -->
+    <section class="advantage section" id="the-problem">
+        <div class="container">
+            <div class="advantage-header">
+                <div class="section-label">The Fractional CxO Reality</div>
+                <h2 class="section-title">
+                    Three frictions no <span class="italic accent">single operator</span> solves alone.
+                </h2>
+                <p class="section-subtitle">
+                    You did not leave the corporate world to become a salesperson, a commodity, or a solo bidder
+                    against full-service firms. The Club exists so you do not have to.
+                </p>
+            </div>
+
+            <div class="compare-grid">
+                <!-- Operating Solo (Problem) -->
+                <div class="compare-card problem">
+                    <div class="compare-card-head">
+                        <div class="compare-card-icon">
+                            <i data-lucide="user" style="width:22px;height:22px;"></i>
+                        </div>
+                        <div>
+                            <span class="compare-eyebrow">Today</span>
+                            <h3>Operating Solo</h3>
+                        </div>
+                    </div>
+                    <ul class="compare-list">
+                        <li>
+                            <span class="marker"><i data-lucide="minus-circle"
+                                    style="width:18px;height:18px;"></i></span>
+                            <div>
+                                <strong>Lead generation is a second job</strong>
+                                <span>You split your week between delivery and prospecting. Pipeline dries up the
+                                    moment an engagement absorbs you fully.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="marker"><i data-lucide="minus-circle"
+                                    style="width:18px;height:18px;"></i></span>
+                            <div>
+                                <strong>You lose to integrated teams</strong>
+                                <span>When the brief crosses functions, a solo Fractional CxO cannot match what an
+                                    agency or boutique firm pitches as a unified squad.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="marker"><i data-lucide="minus-circle"
+                                    style="width:18px;height:18px;"></i></span>
+                            <div>
+                                <strong>Your fee is benchmarked to a gig</strong>
+                                <span>Listed next to dozens of peers on comparator sites, you are pushed to price by
+                                    the hour instead of by the outcome.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Operating as a Syndicate (Solution) -->
+                <div class="compare-card solution" id="the-solution">
+                    <div class="compare-card-head">
+                        <div class="compare-card-icon">
+                            <i data-lucide="users" style="width:22px;height:22px;"></i>
+                        </div>
+                        <div>
+                            <span class="compare-eyebrow">With the Club</span>
+                            <h3>Operating as a Syndicate</h3>
+                        </div>
+                    </div>
+                    <ul class="compare-list">
+                        <li>
+                            <span class="marker"><i data-lucide="check-circle-2"
+                                    style="width:18px;height:18px;"></i></span>
+                            <div>
+                                <strong>Lead flow, accelerated and shared</strong>
+                                <span>Opportunities surfaced by any member become opportunities for the whole Club.
+                                    You stay in pipeline even while in delivery.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="marker"><i data-lucide="check-circle-2"
+                                    style="width:18px;height:18px;"></i></span>
+                            <div>
+                                <strong>Win rates that outperform agencies</strong>
+                                <span>Assemble a bespoke cross-functional team within hours. Pitch a unified operating
+                                    system — and win briefs you would have disqualified alone.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="marker"><i data-lucide="check-circle-2"
+                                    style="width:18px;height:18px;"></i></span>
+                            <div>
+                                <strong>Higher-ticket deals, premium positioning</strong>
+                                <span>Membership is a quality signal. Integrated team bids are priced on transformation
+                                    value, not daily rates — moving you out of the gig bracket.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ CLUB AMENITIES ═══════════ -->
+    <section class="amenities section" id="amenities">
+        <div class="container">
+            <div class="amenities-header">
+                <div class="section-label">Members Only</div>
+                <h2 class="section-title">
+                    The Amenities of an <span class="italic accent">Elite Business Club</span>
+                </h2>
+                <p class="section-subtitle">
+                    Private rooms, discreet introductions, shared intelligence, and a network that operates on trust —
+                    rendered into a digital infrastructure built for working executives.
+                </p>
+            </div>
+
+            <div class="amenities-grid">
+                <!-- The Deal Room -->
+                <div class="amenity">
+                    <div class="amenity-icon">
+                        <i data-lucide="briefcase" style="width:22px;height:22px;"></i>
+                    </div>
+                    <h3>The Deal Room</h3>
+                    <p>
+                        A discreet, encrypted exchange where opportunities circulate among members. Post a brief, see
+                        who is in — assemble your coalition within hours of the client's first call.
+                    </p>
+                </div>
+
+                <!-- The Atelier -->
+                <div class="amenity">
+                    <div class="amenity-icon">
+                        <i data-lucide="pen-tool" style="width:22px;height:22px;"></i>
+                    </div>
+                    <h3>The Atelier</h3>
+                    <p>
+                        A workshop for crafting multi-CxO proposals. Bring a brief, leave with a unified operating
+                        pitch, a shared narrative, and a commercial structure that rewards every contributor fairly.
+                    </p>
+                </div>
+
+                <!-- The Salon -->
+                <div class="amenity">
+                    <div class="amenity-icon">
+                        <i data-lucide="coffee" style="width:22px;height:22px;"></i>
+                    </div>
+                    <h3>The Salon</h3>
+                    <p>
+                        A monthly, invite-only gathering — live and async. A room of peers who have already solved the
+                        problem sitting on your desk this week. No audience. No pitching. Just counsel.
+                    </p>
+                </div>
+
+                <!-- The Vault -->
+                <div class="amenity">
+                    <div class="amenity-icon">
+                        <i data-lucide="book-lock" style="width:22px;height:22px;"></i>
+                    </div>
+                    <h3>The Vault</h3>
+                    <p>
+                        A private library of proprietary playbooks, benchmarks, and transition frameworks — written by
+                        members, for members. Available nowhere else.
+                    </p>
+                </div>
+
+                <!-- The Cabinet -->
+                <div class="amenity">
+                    <div class="amenity-icon">
+                        <i data-lucide="message-square-lock" style="width:22px;height:22px;"></i>
+                    </div>
+                    <h3>The Cabinet</h3>
+                    <p>
+                        A confidential advisory channel. Stuck on a board escalation, a cap-table question, a
+                        compensation dispute? Ask the Cabinet — asynchronous, attributed, and under Chatham House rule.
+                    </p>
+                </div>
+
+                <!-- The Atlas -->
+                <div class="amenity">
+                    <div class="amenity-icon">
+                        <i data-lucide="globe-2" style="width:22px;height:22px;"></i>
+                    </div>
+                    <h3>The Atlas</h3>
+                    <p>
+                        A global membership roster. Extend your practice from Paris to São Paulo by partnering with a
+                        peer who already holds the local context — and return the favour in your own market.
+                    </p>
+                </div>
+            </div>
+
+            <figure class="amenities-quote">
+                <span class="quote-mark">&ldquo;</span>
+                <blockquote>I refuse to join any club that would have me as a member</blockquote>
+                <figcaption>
+                    <span class="quote-dash">&mdash;</span>
+                    <span class="quote-author">Groucho Marx</span>
+                    <span class="quote-role">Comedian &amp; Writer</span>
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- ═══════════ APPLY / CTA ═══════════ -->
+    <section class="apply section" id="apply">
+        <div class="container">
+            <div class="apply-inner">
+                <div class="apply-header">
+                    <div class="apply-eyebrow">
+                        <span class="dot"></span>
+                        <span>Founding Cohort — By Invitation Only</span>
+                    </div>
+                    <h2>
+                        A seat is not purchased.<br>
+                        <span class="accent">It is earned, and offered.</span>
+                    </h2>
+                    <p class="apply-sub">
+                        We are opening <strong>100 founding seats</strong>, one per role per geography. Every
+                        application is reviewed by two sitting members. Admission takes two weeks. The answer is rarely
+                        yes — and that is the point.
+                    </p>
+                </div>
+
+                <form class="apply-form" id="apply-form" action="https://api.web3forms.com/submit" method="POST">
+                    <!-- Web3Forms config -->
+                    <input type="hidden" name="access_key" value="47683465-9453-4e8d-9c25-ab6c6d51acad">
+                    <input type="hidden" name="subject" value="CxO Collective — New Membership Application">
+                    <!-- Honeypot: invisible to humans, flags bots -->
+                    <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off">
+
+                    <div class="form-field">
+                        <label>Full Name</label>
+                        <input type="text" name="name" placeholder="First and last name" required>
+                    </div>
+                    <div class="form-field">
+                        <label>LinkedIn Profile</label>
+                        <input type="url" name="linkedin" placeholder="https://linkedin.com/in/…" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Primary Role</label>
+                        <select name="role" required>
+                            <option value="" disabled selected>Select your primary role…</option>
+                            <option value="ceo">Fractional CEO</option>
+                            <option value="coo">Fractional COO</option>
+                            <option value="cmo">Fractional CMO</option>
+                            <option value="cfo">Fractional CFO</option>
+                            <option value="cto">Fractional CTO / CIO</option>
+                            <option value="cpo">Fractional CPO</option>
+                            <option value="cro">Fractional CRO / CSO</option>
+                            <option value="other">Other Executive Role</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>Referring Member <span class="optional">(optional but valued)</span></label>
+                        <input type="text" name="referral" placeholder="Name of a current or founding member">
+                    </div>
+                    <button type="submit" class="btn btn-primary form-submit" id="submit-btn">
+                        Submit Application for Review <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                    </button>
+                    <p class="form-note">
+                        Applications are reviewed confidentially by two sitting members. A response is guaranteed
+                        within 14 days, yes or no.
+                    </p>
+                </form>
+
+                <div id="form-success" class="form-success">
+                    <div class="form-success-icon">
+                        <i data-lucide="check" style="width:24px;height:24px;"></i>
+                    </div>
+                    <p class="form-success-title">Application received.</p>
+                    <p class="form-success-sub">Expect a response from a founding member within 14 days — yes or no.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-logo">
+                    <span class="logo-mark"><i data-lucide="hexagon" style="width:16px;height:16px;"></i></span>
+                    <span>The CxO Collective</span>
+                </div>
+                <div class="footer-credits">
+                    <i>The CxO Collective, SPV</i> is a Minsys Business<br>&copy; 2026 <i>Minsys Ventures, LLC.</i> All
+                    rights reserved.
+                    <br>Website
+                    operated
+                    by <i>Minsys Informatics, LLC</i> on minsys.cloud
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════ JS ═══════════ -->
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const btn = document.getElementById('themeBtn');
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                btn.textContent = 'Dark';
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                btn.textContent = 'Light';
+            }
+        }
+
+        function playVideo() {
+            const video = document.getElementById('hero-video');
+            const overlay = document.getElementById('play-overlay');
+            const wrapper = document.getElementById('video-wrapper');
+            overlay.classList.add('hidden');
+            video.classList.add('playing');
+            wrapper.onclick = null;
+            video.play();
+        }
+
+        document.getElementById('apply-form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const form = e.target;
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = true;
+            btn.textContent = 'Submitting…';
+
+            try {
+                const res = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: new FormData(form)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    form.style.display = 'none';
+                    const success = document.getElementById('form-success');
+                    success.style.display = 'block';
+                    lucide.createIcons();
+                } else {
+                    btn.disabled = false;
+                    btn.textContent = 'Submit Application for Review';
+                }
+            } catch (_) {
+                btn.disabled = false;
+                btn.textContent = 'Submit Application for Review';
+            }
+        });
+
+        lucide.createIcons();
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+</body>
+
+</html>
