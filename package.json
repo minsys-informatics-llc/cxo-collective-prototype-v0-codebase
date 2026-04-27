@@ -4,7 +4,7 @@
   "description": "The CxO Collective - Elite Fractional CxO Business Club Landing Page",
   "private": true,
   "engines": {
-    "node": "18.x"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "open index.html"
